@@ -1,0 +1,98 @@
+home work sum day 4 :
+
+
+import java.util.*;
+class Main {
+    static void type1() {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        check(n);
+    }
+    static void type2(int n) {
+        check(n);
+    }
+    static int type3() {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        return calculate(n);
+    }
+    static int type4(int n) {
+        return calculate(n);
+    }
+
+    static void check(int n) {
+        int temp = n, sum = 0;
+
+        while(n > 0) {
+            int d = n % 10, fact = 1;
+
+            for(int i = 1; i <= d; i++)
+                fact *= i;
+
+            sum += fact;
+            n /= 10;
+        }
+        if(sum == temp)
+            System.out.println("Strong Number");
+        else
+            System.out.println("Not Strong Number");
+    }
+    static int calculate(int n) {
+        int temp = n, sum = 0;
+
+        while(n > 0) {
+            int d = n % 10, fact = 1;
+
+            for(int i = 1; i <= d; i++)
+                fact *= i;
+
+            sum += fact;
+            n /= 10;
+        }
+        return sum == temp ? 1 : 0;
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("1. No Argument No Return");
+        System.out.println("2. Argument No Return");
+        System.out.println("3. No Argument With Return");
+        System.out.println("4. Argument With Return");
+        int ch = sc.nextInt();
+        switch(ch) {
+            case 1:
+                type1();
+                break;
+            case 2:
+                int n = sc.nextInt();
+                type2(n);
+                break;
+            case 3:
+                if(type3() == 1)
+                    System.out.println("Strong Number");
+                else
+                    System.out.println("Not Strong Number");
+                break;
+            case 4:
+                int num = sc.nextInt();
+                if(type4(num) == 1)
+                    System.out.println("Strong Number");
+                else
+                    System.out.println("Not Strong Number");
+                break;
+            default:
+                System.out.println("Invalid Choice");
+        }
+    }
+}
+
+
+
+output:
+
+1. No Argument No Return
+2. Argument No Return
+3. No Argument With Return
+4. Argument With Return
+3
+131
+Not Strong Number
