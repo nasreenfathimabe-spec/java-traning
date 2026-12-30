@@ -1,0 +1,266 @@
+day-7 homework:
+
+
+The Supermarket Sales Investigation
+
+Problem Statement
+
+Jennifer manages a supermarket named FreshMart, where the daily sales amounts are recorded continuously throughout the month. During a monthly review, her financial advisor, Karthik, suggests identifying the days on which the supermarket performed better than its overall average.
+
+Jennifer wants to know how many days generated sales strictly greater than the average sales amount and how much revenue was collectively generated on those particular days. She also wants to display the average daily sales amount as part of the financial report.
+
+Given the sales records for N consecutive days, help Jennifer generate the required report.
+
+Input Format
+
+The first line contains an integer N representing the number of days.
+
+The second line contains N space-separated integers representing daily sales amounts.
+
+Output Format
+
+Print the average sales amount rounded to two decimal places, the number of days exceeding the average, and the total sales generated on those days, separated by spaces.
+
+Sample Input 1:
+5
+100 200 300 400 500
+
+Sample Output 1:
+300.00 2 900
+
+Sample Input 2:
+4
+50 50 50 50
+
+Sample Output 2:
+50.00 0 0
+
+Sample Input 3:
+5
+10 20 30 40 60
+
+Sample Output 3:
+32.00 2 100
+
+
+import java.util.*;
+class Sample{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int a[]=new int[n];
+        for(int i=0;i<n;i++)
+            a[i]=sc.nextInt();
+        int sum=0;
+        int total=0;
+        int count=0;
+        for(int i=0;i<n;i++){
+            sum=sum+a[i];
+        } int avg=sum/n;
+        for(int i=0;i<n;i++){
+            if(a[i]>avg){
+                count++;
+                total=total+a[i];
+            }
+            }
+           System.out.print(avg+".00");
+           System.out.print(count+".");
+           System.out.print(total+".");
+        }
+        }
+    
+
+
+2.    The Museum's Missing Artifact
+
+Problem Statement
+
+An international museum managed by Dr. Elizabeth receives a collection of historical artifacts numbered consecutively from 1 to N. During transportation, exactly one artifact disappears from the collection.
+
+The remaining artifacts arrive in an unordered arrangement, making it difficult for the museum assistant, Naveen, to identify the missing artifact by manually examining the identification numbers.
+
+The museum director confirms that none of the remaining identification numbers are duplicated and every number belongs to the original collection.
+
+Given the original collection size and the identification numbers of the received artifacts, help Naveen identify the missing artifact.
+
+Input Format
+
+The first line contains N, the original number of artifacts.
+
+The second line contains N − 1 distinct identification numbers.
+
+Output Format
+
+Print the missing artifact identification number.
+
+Sample Input 1:
+5
+1 2 4 5
+
+Sample Output 1:
+3
+
+Sample Input 2:
+6
+6 1 2 3 4
+
+Sample Output 2:
+5
+
+Sample Input 3:
+4
+2 3 4
+
+Sample Output 3:
+1 
+
+program:
+
+
+import java.util.*;
+class Sample{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n-1];
+        int soi=0;
+        int sof=0;
+        for(int i=0;i<n-1;i++){
+            arr[i]=sc.nextInt();
+            sof=sof+arr[i];
+        }
+        soi=n*(n+1)/2;
+        int missing=soi-sof;
+        System.out.println(missing);
+    }
+}
+
+
+extra sum:
+
+
+The Warehouse Balancing Challenge
+
+Problem Statement
+
+A logistics company managed by Hassan maintains a warehouse containing several storage compartments arranged in a straight line. Each compartment contains a certain number of packages.
+
+During a warehouse restructuring process, engineer Rebecca plans to install a monitoring device at one of the compartments. The selected compartment must satisfy a special condition: the total number of packages stored in all compartments to its left must be exactly equal to the total number of packages stored in all compartments to its right.
+
+The packages stored inside the selected compartment are excluded from both calculations. If multiple compartments satisfy the condition, Rebecca prefers the first such compartment.
+
+Given the package distribution, determine the appropriate position for installing the monitoring device.
+
+Input Format
+
+The first line contains an integer N representing the number of compartments.
+
+The second line contains N integers representing package counts.
+
+Output Format
+
+Print the first valid zero-based index. If no valid position exists, print -1.
+
+Sample Input 1:
+6
+1 7 3 6 5 6
+
+Sample Output 1:
+3
+
+Sample Input 2:
+3
+1 2 3
+
+Sample Output 2:
+-1
+
+Sample Input 3:
+3
+2 1 2
+
+Sample Output 3:
+1                                              
+
+program:
+
+
+import java.util.*;
+class Sample{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        int totalSum=0;
+        for(int i=0;i<n;i++){
+            arr[i]=sc.nextInt();
+            totalSum=totalSum+arr[i];
+        }
+        int leftSum=0;
+        int ans=-1;
+        for(int i=0;i<n;i++){
+            int rightSum=totalSum-leftSum-arr[i];
+            if(leftSum==rightSum){
+                ans=i;
+                break;
+            }
+            leftSum=leftSum+arr[i];
+        }
+        System.out.println(ans);
+    }
+}
+
+
+2.
+.   5.The Mountain Expedition Record
+
+Problem Statement
+
+Nathan and Shruthi participate in a scientific mountain expedition where the altitude of their current location is recorded at regular intervals.
+
+The expedition coordinator, Dr. Fernandez, wants to identify the longest uninterrupted portion of the journey during which every newly recorded altitude is strictly greater than the immediately preceding altitude.
+
+Whenever the altitude decreases or remains unchanged, the current successful climbing sequence ends, and a new sequence begins.
+
+Given the recorded altitudes, determine the maximum number of consecutive observations belonging to a continuously ascending journey.
+
+Input Format
+
+The first line contains an integer N representing the number of observations.
+
+The second line contains N recorded altitudes.
+
+Output Format
+
+Print the maximum length of a continuously ascending sequence.
+
+
+
+
+
+import java.util.*;
+class Sample{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int a[]=new int[n];
+        for(int i=0;i<n;i++){
+            a[i]=sc.nextInt();
+        }
+        int count=1;
+        int max=1;
+        for(int i=1;i<n;i++){
+            if(a[i]>a[i-1]){
+                count++;
+            }
+            else{
+                count=1;
+            }
+            if(count>max){
+                max=count;
+            }
+        }
+        System.out.println(max);
+    }
+}
+
