@@ -1,0 +1,31 @@
+practice day-10
+
+
+
+import java.util.*;
+class Sample{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        int freq[]=new int[26];
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)==' ')
+                continue;
+            else
+                freq[s.charAt(i)-'a']++;
+                }
+        for(int i=0;i<26;i++){
+            if(freq[i]==0){
+            System.out.println("not pangram");
+                System.exit(0);
+            }
+        }
+    System.out.println("pangram");
+        
+}
+}
+ output:
+
+the girl walk
+not pangram
+
