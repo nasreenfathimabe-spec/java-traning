@@ -1,0 +1,128 @@
+day-7 handsd on practices
+
+
+Rain water taping:
+
+
+
+import java.util.*;
+class Sample{
+    public static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int a[]=new int[n];
+        int r=0;
+        for(int i=0;i<n;i++)
+            a[i]=sc.nextInt();
+
+        for(int i=1;i<n-1;i++){
+            int lmax=0; int rmax=0; int t=0;
+            for(int j=i-1;j>=0;j--){
+                if(lmax<a[j])
+                    lmax=a[j];
+            }
+            for(int j=i+1;j<n;j++){
+                if(rmax<a[j])
+                    rmax=a[j];
+            }
+            int min=Math.min(lmax,rmax);
+            t=min-a[i];
+            if(t>0)
+                r=r+t;
+        }
+        System.out.println(r);
+    }
+}
+
+output:
+
+10
+7
+0
+4
+2
+5
+0
+6
+4
+0
+5
+25
+
+two pointer approach:
+
+
+program:
+
+import java.util.*;
+class Sample{
+public static void main(String[]args){
+    Scanner sc=new Scanner(System.in);
+    int n=sc.nextInt();
+    int a[]=new int[n];
+    for(int i=0;i<n;i++)
+        a[i]=sc.nextInt();
+    int left=0;
+    int right=n-1;
+    int max=0; 
+    int res=0;
+    while(left<right)
+        if(a[left]<a[right]){
+            max=Math.max(max,a[left]);
+            res=res+(max-a[left]);
+            left++;
+        }
+           else{
+             max=Math.max(max,a[right]);
+            res=res+(max-a[right]);
+            right--;
+         }
+    System.out.println(res);
+}
+}
+
+
+output:
+
+10
+7
+0
+4
+2
+5
+0
+6
+4
+0
+5
+25
+
+
+
+import java.util.*;
+class Sample{
+public static void main(String[]args){
+    Scanner sc=new Scanner(System.in);
+    int n=sc.nextInt();
+    int b=sc.nextInt();
+    int a[]=new int[n];
+    for(int i=0;i<n;i++)
+        a[i]=sc.nextInt();
+    int i=0;int j=0;
+    while(j!=n){
+        if(j!=0){
+           int temp=0;
+              temp=a[i];
+            a[i]=a[j];
+            a[j]=temp;
+            i++;
+        }
+        j++;
+
+    }
+    System.out.println(a[i]);
+    }
+    }
+
+
+
